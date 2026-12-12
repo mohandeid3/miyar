@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# معيار — عبوات كل المنتجات (400 منتج)
 
-## Getting Started
+نظام عبوة واحد مبني على تصميم كيس البذور اللي بعته: نفس الأرضية الكريمية، نفس اللوجو، نفس النقوش
+الشعبية الهندسية، نفس شريط الأيقونات. اللي بيتغير من منتج للتاني هو اسم الصنف، سطر الفايدة، الوزن،
+والرسمة.
 
-First, run the development server:
+## المحتويات
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+التسليم على ملفين مضغوطين (حجم درايف الأقصى للملف الواحد أقل من الحجم الكلي):
+
+- `miyar-packets-part1.zip` — المنتجات AG-0001 إلى AG-0200 + لوحة المعاينة + الجدول + الكود
+- `miyar-packets-part2.zip` — المنتجات AG-0201 إلى AG-0400
+
+فك الضغطين في فولدر واحد، والملفات بتتكمل بعضها.
+
+```
+png/                   800 ملف PNG — لكل منتج وش وضهر
+  AG-0001-front.png    الوش: اللوجو، اسم الصنف، الفايدة، الوزن/الوحدة، الرسمة، إطار النقش، شريط الأيقونات
+  AG-0001-back.png     الضهر: طريقة الاستخدام/الزراعة، جدول المواصفات، كود المنتج، الوحدة
+preview-12-designs.png لوحة معاينة 12 تصميم من أقسام مختلفة
+mapping.csv            جدول: الكود، الاسم، القسم، نوع العبوة، الرسمة المستخدمة
+tools/                 الكود اللي بيولّد كل ده (بيتعدّل ويتشغّل من جديد)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## المقاس والصيغة
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- 9 × 12 سم لكل عبوة، 300 dpi، يعني 1063 × 1417 بكسل.
+- RGB. للطبع لازم تحويل لـ CMYK مع بروفة من المطبعة.
+- PNG-8 بـ 128 لون (التصميم مسطح ومحدود الألوان، فمفيش فرق مرئي) — الحجم أصغر بكتير. لو المطبعة طلبت 24-bit RGB قوللي وأطلعلك نسخة تانية.
+- الـ PNG بخلفية كاملة (مش شفاف) — ده ملف تسليم للطباعة أو للمراجعة، مش mockup.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## نوع العبوة بيتغير حسب القسم
 
-## Learn More
+| القسم | العبوة |
+|---|---|
+| بذور خضروات / بذور أعلاف ومحاصيل | كيس بذور (زي تصميمك بالحرف) |
+| أسمدة ومغذيات (أكياس) | شيكارة بسكة خياطة وحواف مطوية |
+| أسمدة ومبيدات سائلة | زجاجة: ملصق كريمي على جسم أخضر |
+| شتلات ونباتات | تاج/كارت معلق بخرم وخيط |
+| أدوات ورشاشات / أنظمة ري | تاج معلق |
+| تربة وبيئات (أكياس) | شيكارة |
+| أصص وصواني | تاج معلق |
+| مستلزمات منزلية / تعبئة | علبة كرتون بلسان مطوي |
 
-To learn more about Next.js, take a look at the following resources:
+## الألوان (مسحوبة من ملفك)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- كريمي `#F2EEE5`
+- أخضر معيار `#3B4C2A` / أغمق `#2E3D21` / أفتح `#5C8245`
+- ذهبي `#E69D36`
+- أحمر `#DF3224` / أحمر غامق `#BB1F2A`
+- طوبي `#D2592E` / سلمون `#F06048`
+- أزرق ماء `#61A6CF`
+- رملي `#DFD3BF`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## الخطوط
 
-## Deploy on Vercel
+من ملف الهوية، بترخيص SIL Open Font License (مجاني للاستخدام التجاري):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `IBM Plex Sans Arabic Bold` — اسم الصنف
+- `IBM Plex Sans Arabic SemiBold` — العناوين والجداول
+- `IBM Plex Sans Arabic Regular` — النصوص
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## اللوجو
+
+مأخوذ من ملف الهوية نفسه (`01-logo/svg/miyar-mark-green.svg`) وبيستخدم كصورة عالية الدقة
+(`01-logo/png/logo-mark-2000.png`) — مش مرسوم من جديد.
+
+## اللي مش موجود في التصميم (مقصود)
+
+- مفيش أسعار مطبوعة.
+- مفيش تواريخ ولا أرقام تشغيلات (أرقام التشغيل بتتضاف وقت الطبعة الحقيقية).
+- مفيش شهادات أو شعارات "100% طبيعي" — الشارة اللي كانت في تصميمك اتشالت لأنها مش صحيحة لكل المنتجات.
+- مفيش باركود — لسه بيتولد من المتجر وقت النشر.
+
+## إزاي تعدّل
+
+```
+cd tools
+python3 build.py     # يبني 800 صورة من جديد (حوالي دقيقة)
+python3 sheet.py     # يبني لوحة المعاينة
+```
+
+- `content.py` — سطور الفايدة، خطوات الاستخدام، جدول المواصفات، وجدول ربط كل منتج برسمته.
+- `illus.py` + `illus2.py` + `illus3.py` + `illus4.py` — مكتبة الرسومات (أشكال مسطحة بنفس الأسلوب).
+- `style.py` — الألوان، الخطوط، النقوش، الأيقونات.
+- `build.py` — تركيب الوش والضهر.
+
+## ملاحظات للطباعة
+
+- الملفات من غير bleed (زيادة 3 مم). لو المطبعة طلبتها، التصميم بيتمدد من نفس الحدود — قوللي وأعمل نسخة بزيادة.
+- أسماء المنتجات والأوزان مأخوذة حرفيًا من كتالوج المتجر (400 منتج)، والوحدة مكتوبة زي ما هي في الكتالوج.
+- الرسمات تعبيرية للصنف (طماطم، خيار، شيكارة سماد...) مش صور فوتوغرافية للمنتج.

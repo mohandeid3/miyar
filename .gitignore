@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+maasara-catalog.zip
+maasara-catalog/images/
+data/db.json
+jpg/
+png/
+*.pdf
+*.xlsx
+Maasara-Brand-Identity/
+public/uploads/
+Code_Generated_Image*
+Gemini_Generated_Image*
+e5f9c59a-8bd7-44b4-8131-db316085e738.jpg
+!.env.example
+.vercel

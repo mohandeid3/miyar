@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+jpg
+png
+Maasara-Brand-Identity
+maasara-catalog.zip
+*.pdf
+*.xlsx
+*.zip
+data/db.json
+public/uploads
+Code_Generated_Image*
+Gemini_Generated_Image*
+e5f9c59a-8bd7-44b4-8131-db316085e738.jpg
