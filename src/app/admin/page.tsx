@@ -519,6 +519,12 @@ export default function AdminPage() {
             </div>
             <div className="flex flex-wrap gap-2">
               <button
+                onClick={() => loadData()}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-white px-4 py-2 text-xs font-bold text-[#181D16] hover:bg-[#F6F4EE]"
+              >
+                <span>تحديث البيانات</span>
+              </button>
+              <button
                 onClick={() => setTab("products")}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#25361B] px-4 py-2 text-xs font-bold text-[#F6F4EE] hover:bg-[#1B2813]"
               >

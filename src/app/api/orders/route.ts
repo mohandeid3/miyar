@@ -89,6 +89,28 @@ export async function POST(req: Request) {
 
     const db = readDb();
     db.orders.unshift(newOrder);
+    // Auto-sync buyer to CRM customers
+    if (newOrder.phone) {
+      const existing = (db.customers || []).find(
+        (c) => c.phone === newOrder.phone
+      );
+      if (!existing) {
+        db.customers = db.customers || [];
+        db.customers.unshift({
+          id: Date.now(),
+          name: newOrder.customerName || "عميل متجر",
+          phone: newOrder.phone,
+          governorate: newOrder.governorate || "غير محدد",
+          address: newOrder.address || "",
+          crop: newOrder.items[0]?.name || "طلب متجر",
+          farmArea: "",
+          stage: "عميل فعلي",
+          nextFollowUp: "",
+          notes: `طلب رقم #${newOrder.id} بقيمة ${newOrder.total} ج.م`,
+          createdAt: newOrder.createdAt,
+        });
+      }
+    }
     writeDb(db);
     return NextResponse.json(newOrder, { status: 201 });
   } catch {
