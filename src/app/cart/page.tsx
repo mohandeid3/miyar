@@ -280,41 +280,61 @@ export default function CartPage() {
                   إتمام الطلب (الدفع عند الاستلام)
                 </h2>
 
-                <div className="mt-4 space-y-3">
-                  <input
-                    type="text"
-                    required
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="الاسم بالكامل"
-                    className="ui-input text-xs"
-                  />
-                  <input
-                    type="tel"
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="رقم الموبايل"
-                    className="ui-input text-xs"
-                  />
-                  <select
-                    value={governorate}
-                    onChange={(e) => setGovernorate(e.target.value)}
-                    className="ui-input text-xs"
-                  >
-                    {EGYPT_GOVERNORATES.map((g) => (
-                      <option key={g} value={g}>
-                        {g}
-                      </option>
-                    ))}
-                  </select>
-                  <input
-                    type="text"
-                    value={address}
-                    onChange={(e) => setAddress(e.target.value)}
-                    placeholder="العنوان بالتفصيل (القرية / المركز)"
-                    className="ui-input text-xs"
-                  />
+                <div className="mt-5 space-y-4">
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold text-[#181D16]">
+                      الاسم بالكامل
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      placeholder="أدخل اسمك ثلاثي"
+                      className="ui-input block w-full px-3.5 py-2.5 text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold text-[#181D16]">
+                      رقم الموبايل
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="01xxxxxxxxx"
+                      className="ui-input block w-full px-3.5 py-2.5 text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold text-[#181D16]">
+                      المحافظة
+                    </label>
+                    <select
+                      value={governorate}
+                      onChange={(e) => setGovernorate(e.target.value)}
+                      className="ui-input block w-full px-3.5 py-2.5 text-xs"
+                    >
+                      {EGYPT_GOVERNORATES.map((g) => (
+                        <option key={g} value={g}>
+                          {g}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold text-[#181D16]">
+                      العنوان بالتفصيل
+                    </label>
+                    <input
+                      type="text"
+                      value={address}
+                      onChange={(e) => setAddress(e.target.value)}
+                      placeholder="القرية / المركز / أقرب علامة مميزة"
+                      className="ui-input block w-full px-3.5 py-2.5 text-xs"
+                    />
+                  </div>
                 </div>
 
                 <div className="mt-5 space-y-2 border-t border-[#F0ECE2] pt-4 text-xs">
