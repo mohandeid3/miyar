@@ -43,6 +43,7 @@ function StoreContent() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState(initialCat);
+  const [priceRange, setPriceRange] = useState<"all" | "under100" | "100to300" | "over300">("all");
   const [sortBy, setSortBy] = useState<"default" | "price-asc" | "price-desc">(
     "default"
   );
@@ -131,12 +132,17 @@ function StoreContent() {
       if (onlyWishlist && !wishlist.includes(p.id)) return false;
       const matchCat =
         selectedCategory === "الكل" || p.category === selectedCategory;
+      const matchPrice =
+        priceRange === "all" ||
+        (priceRange === "under100" && p.price < 100) ||
+        (priceRange === "100to300" && p.price >= 100 && p.price <= 300) ||
+        (priceRange === "over300" && p.price > 300);
       const matchSearch =
         !q ||
         p.name.toLowerCase().includes(q) ||
         p.description.toLowerCase().includes(q) ||
         (p.sku && p.sku.toLowerCase().includes(q));
-      return matchCat && matchSearch;
+      return matchCat && matchPrice && matchSearch;
     });
 
     if (sortBy === "price-asc") {
@@ -146,7 +152,7 @@ function StoreContent() {
       return [...list].sort((a, b) => b.price - a.price);
     }
     return list;
-  }, [products, selectedCategory, search, sortBy, onlyWishlist, wishlist]);
+  }, [products, selectedCategory, priceRange, search, sortBy, onlyWishlist, wishlist]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
   const paginatedProducts = filteredProducts.slice(
@@ -234,6 +240,7 @@ function StoreContent() {
 
   function resetFilters() {
     setSelectedCategory("الكل");
+    setPriceRange("all");
     setSearch("");
     setOnlyWishlist(false);
     setSortBy("default");
@@ -274,8 +281,21 @@ function StoreContent() {
                     setPage(1);
                   }}
                   placeholder="ابحث بالاسم أو الكود (AG-0001)..."
-                  className="ui-input pr-10 pl-3 py-2.5 text-xs sm:text-sm"
+                  className="ui-input pr-10 pl-8 py-2.5 text-xs sm:text-sm"
                 />
+                {search && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearch("");
+                      setPage(1);
+                    }}
+                    title="مسح البحث"
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-[#7A8275] hover:bg-[#F0ECE2] hover:text-[#181D16]"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
               </div>
 
               <div className="flex items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 py-2.5">
@@ -374,6 +394,33 @@ function StoreContent() {
               </button>
             );
           })}
+        </div>
+
+        {/* Price Range Quick Filters */}
+        <div className="mb-6 flex flex-wrap items-center gap-2 text-xs">
+          <span className="font-extrabold text-[#5B6356]">نطاق السعر:</span>
+          {[
+            { id: "all", label: "كل الأسعار" },
+            { id: "under100", label: "أقل من 100 ج.م" },
+            { id: "100to300", label: "100 – 300 ج.م" },
+            { id: "over300", label: "أكثر من 300 ج.م" },
+          ].map((pr) => (
+            <button
+              key={pr.id}
+              type="button"
+              onClick={() => {
+                setPriceRange(pr.id as typeof priceRange);
+                setPage(1);
+              }}
+              className={`rounded-lg px-3 py-1.5 font-bold transition ${
+                priceRange === pr.id
+                  ? "bg-[#E29B32] text-[#181D16]"
+                  : "border border-[#E5E0D5] bg-white text-[#5B6356] hover:border-[#25361B]"
+              }`}
+            >
+              {pr.label}
+            </button>
+          ))}
         </div>
 
         {/* Personalized Recommendations Strip */}

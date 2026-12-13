@@ -936,6 +936,31 @@ function ProductLandingContent() {
           />
         </div>
       )}
+
+      {/* Sticky Mobile Purchase Bar */}
+      {product && !showOrderModal && !showRfq && (
+        <div className="fixed right-0 bottom-16 left-0 z-30 flex items-center justify-between gap-3 border-t border-[#E5E0D5] bg-white/95 px-4 py-2.5 shadow-lg backdrop-blur-md md:hidden">
+          <div>
+            <p className="text-[10px] font-bold text-[#5B6356]">
+              الإجمالي ({qty} {qty === 1 ? "قطعة" : "قطع"})
+            </p>
+            <p className="text-base font-extrabold text-[#25361B]">
+              {totalPrice} ج.م
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setOrderId(null);
+              setShowOrderModal(true);
+            }}
+            className="ui-btn-primary inline-flex flex-1 items-center justify-center gap-1.5 py-2.5 text-xs"
+          >
+            <CheckCircle className="h-4 w-4 text-[#E29B32]" />
+            <span>اطلب الآن — الدفع عند الاستلام</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }
