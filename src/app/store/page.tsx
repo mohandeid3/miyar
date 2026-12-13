@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useState, useEffect, useMemo, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import {
@@ -36,6 +36,7 @@ export default function StorePage() {
 }
 
 function StoreContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const initialCat = searchParams.get("category") || "الكل";
   const initialQuery = searchParams.get("q") || "";
@@ -333,9 +334,8 @@ function StoreContent() {
                 <span>المفضلة ({wishlist.length})</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => setCartOpen(true)}
+              <Link
+                href="/cart"
                 className="ui-btn-primary inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm"
               >
                 <ShoppingCart className="h-4 w-4 text-[#E29B32]" />
@@ -345,7 +345,7 @@ function StoreContent() {
                     {totalItems}
                   </span>
                 )}
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -586,25 +586,39 @@ function StoreContent() {
                     </div>
                   </Link>
 
-                  {/* Price & Add to Cart */}
-                  <div className="mt-2 flex items-center justify-between border-t border-[#F0ECE2] px-4 py-3">
-                    <div>
+                  {/* Price & Actions (Add to Cart + Buy Now) */}
+                  <div className="mt-2 border-t border-[#F0ECE2] px-4 py-3">
+                    <div className="mb-2.5 flex items-center justify-between">
                       <span className="text-base font-extrabold text-[#25361B]">
                         {product.price} ج.م
                       </span>
+                      {inCartItem && (
+                        <span className="text-[11px] font-bold text-[#5B6356]">
+                          في السلة: {inCartItem.qty}
+                        </span>
+                      )}
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => addToCart(product)}
-                      className="ui-btn-primary inline-flex items-center gap-1.5 px-3 py-2 text-xs"
-                    >
-                      <Plus className="h-3.5 w-3.5 text-[#E29B32]" />
-                      <span>
-                        {inCartItem
-                          ? `في السلة (${inCartItem.qty})`
-                          : "أضف للسلة"}
-                      </span>
-                    </button>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => addToCart(product)}
+                        className="ui-btn-secondary inline-flex items-center justify-center gap-1 py-2 text-[11px]"
+                      >
+                        <Plus className="h-3.5 w-3.5 text-[#25361B]" />
+                        <span>أضف للسلة</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          addToCart(product);
+                          router.push("/cart");
+                        }}
+                        className="ui-btn-primary inline-flex items-center justify-center gap-1 py-2 text-[11px]"
+                      >
+                        <CheckCircle className="h-3.5 w-3.5 text-[#E29B32]" />
+                        <span>اشترِ الآن</span>
+                      </button>
+                    </div>
                   </div>
                 </article>
               );
@@ -651,16 +665,13 @@ function StoreContent() {
         <div className="fixed bottom-20 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-2xl bg-[#181D16] px-4 py-3 text-xs font-bold text-[#F6F4EE] shadow-xl sm:bottom-6">
           <CheckCircle className="h-4 w-4 text-[#E29B32]" />
           <span>{toastMsg}</span>
-          <button
-            type="button"
-            onClick={() => {
-              setToastMsg(null);
-              setCartOpen(true);
-            }}
+          <Link
+            href="/cart"
+            onClick={() => setToastMsg(null)}
             className="rounded-lg bg-[#E29B32] px-2.5 py-1 text-[11px] font-extrabold text-[#181D16]"
           >
             عرض السلة
-          </button>
+          </Link>
         </div>
       )}
 
